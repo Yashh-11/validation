@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 550px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #ddd;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.3);
+            box-shadow: none;
+            color: white;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .btn-custom {
+            border-radius: 10px;
+            background: #fff;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .form-check-input {
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            cursor: pointer;
+            color: #ddd;
+        }
+
+        .img-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+
+    <h3 class="text-center mb-4">Create Account</h3>
+
+    <form action="/create" method="POST" enctype="multipart/form-data">
+
+        <div class="form-floating mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Name" required>
+            <label>Full Name</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+            <label>Email Address</label>
+        </div>
+
+        <div class="form-floating mb-3 position-relative">
+            <input type="password" id="password" name="password" class="form-control" placeholder="Password" required>
+            <label>Password</label>
+            <i class="bi bi-eye password-toggle" onclick="togglePassword()"></i>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Gender</label>
+            <div class="d-flex gap-3">
+                <div class="form-check">
+                    <input type="radio" name="gender" value="Male" class="form-check-input">
+                    <label class="form-check-label">Male</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="gender" value="Female" class="form-check-input">
+                    <label class="form-check-label">Female</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hobbies</label>
+            <div class="row">
+                <div class="col-6 form-check">
+                    <input type="checkbox" name="hobby[]" value="Reading" class="form-check-input">
+                    <label class="form-check-label">Reading</label>
+                </div>
+                <div class="col-6 form-check">
+                    <input type="checkbox" name="hobby[]" value="Gaming" class="form-check-input">
+                    <label class="form-check-label">Gaming</label>
+                </div>
+                <div class="col-6 form-check">
+                    <input type="checkbox" name="hobby[]" value="Traveling" class="form-check-input">
+                    <label class="form-check-label">Traveling</label>
+                </div>
+                <div class="col-6 form-check">
+                    <input type="checkbox" name="hobby[]" value="Music" class="form-check-input">
+                    <label class="form-check-label">Music</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Profile Image</label>
+            <input type="file" name="image" class="form-control" onchange="previewImage(event)">
+            <img id="preview" class="img-preview"/>
+        </div>
+
+        <div class="d-grid mt-4">
+            <button class="btn btn-custom">
+                <i class="bi bi-person-check me-2"></i> Register
+            </button>
+        </div>
+
+    </form>
+
+</div>
+<script src="./js/script.js"></script>
+</body>
+</html>
